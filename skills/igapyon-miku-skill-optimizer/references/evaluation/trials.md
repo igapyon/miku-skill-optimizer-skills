@@ -14,7 +14,7 @@ As of December 2026, tune with GPT-6.2 Sol Low or an equivalent. Run both baseli
 
 Use the **prevention, appraisal, and failure (PAF) model** to compare the recurring cost of added instructions, the cost of checking, and the cost of fixing or missing defects. Judge the verified final result as well as first-pass success. This is analogous to assessing **outgoing quality** after inspection and correction.
 
-When replacing general prose with a known term or a reference, test the intended model with the short form. This tests whether the term actually works as **common ground**. Check whether the model applied the local constraints, whether it had to fetch the reference, and what it cost to correct any misunderstanding. This follows the **principle of least collaborative effort** by counting the effort through a correct result. The human-facing background and sources are in the [README](../README.md#compaction-and-total-quality).
+When replacing general prose with a known term or a reference, test the intended model with the short form. This tests whether the term actually works as **common ground**. Check whether the model applied the local constraints, whether it had to fetch the reference, and what it cost to correct any misunderstanding. This follows the **principle of least collaborative effort** by counting the effort through a correct result. The human-facing background and sources are in the [README](../../README.md#compaction-and-total-quality).
 
 ## Worked decision
 

@@ -5,7 +5,7 @@ This Agent Skill improves frequent operations by measuring where the agent spend
 The workflow starts with representative operations and observable failures. It uses short instructions to prevent common mistakes and checks that can stop unsafe actions and support recovery. A document split, a script, or a rewrite is a candidate until it improves the operation under comparable tests. The result can be no change.
 
 - [SKILL.md](SKILL.md) is the runtime procedure and activation contract.
-- [Trial design](references/trials.md) covers larger experiments and fault cases.
+- [Trial design](references/evaluation/trials.md) covers larger experiments and fault cases.
 - [Prompt tests](tests/INDEX.md) include activation checks, reusable fixtures with hidden expectations, and a runner that separates the agent from the evaluator.
 
 For a harness check, run `node --test tests/harness-lib.test.mjs` in this directory. The prompt test index describes dry runs and model-backed tests. When changing the compactor itself, test the source in an isolated copy before installing it.
