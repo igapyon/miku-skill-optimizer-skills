@@ -14,7 +14,31 @@ Fill one row per perspective. Use **Finding**, **No issue observed**, **Not asse
 
 <Most important findings and recommended order of work.>
 
+## Static inspection coverage
+
+For a broad review include all six sections. For a focused review list the selected checks and exclusions, and omit unrelated sections. Count each selected checklist row once, qualifying repeated names by document. Derive counts from the evidence below. Selected must equal Pass + Finding + Unverified + N/A. Excluded checks do not count as N/A.
+
+| Checklist section | Selected | Pass | Finding | Unverified | N/A |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Document structure and representation | | | | | |
+| README.md and SKILL.md | | | | | |
+| Execution and disclosures | | | | | |
+| Wording, maintenance and automation | | | | | |
+| Protection mechanisms | | | | | |
+| Evidence and evaluation | | | | | |
+| Total | | | | | |
+
+### Check evidence
+
+| Section and check | Unit or scope | Result | Evidence or reason | Improvement opportunity and verification |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+Record results per unit. Group identical results only when every check and its evidence remain identifiable. For a check spanning several units, count Finding if any unit has a confirmed gap, otherwise Unverified if evidence is missing, otherwise Pass if any unit applies, otherwise N/A. Retain all unverified units and reasons even when the aggregate is Finding. A Pass may still have an improvement opportunity.
+
 ## Findings by perspective
+
+Summarize the check evidence by perspective. Cite the corresponding checks. Preserve unresolved gaps as Not assessed when no finding is established, or mention them alongside confirmed findings. Distinguish optional improvements from defects.
 
 | Perspective | What to inspect | Status and evidence | Proposed improvement and verification |
 | --- | --- | --- | --- |
@@ -28,11 +52,11 @@ Fill one row per perspective. Use **Finding**, **No issue observed**, **Not asse
 
 ## Conflicting checks and tradeoffs
 
-| Checks in tension | Affected operation and evidence | Binding requirements | Options and preferred choice | Downside and verification |
+| Checks in tension | Affected operation and evidence | Binding requirements | Options, affected parties and preferred choice | Downside and verification |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-Record material conflicts found during inspection. If the scope revealed none, state the scope checked.
+For each option identify who benefits and who bears added effort or risk. Record material conflicts found during inspection. If the scope revealed none, state the scope checked.
 
 ## Verification limits
 
