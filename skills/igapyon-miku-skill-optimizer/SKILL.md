@@ -37,6 +37,9 @@ Use the latest GPT Sol model with low reasoning effort. Resolve reference paths 
 
 When a finding or improvement claim depends on runtime behavior, run representative operations on the target skill before editing it. Use GPT-6 Luna at medium reasoning effort and record the inputs, environment, expected behavior and observed results. Use isolated fixtures for operations with side effects. Confirm data scope before a live run that sends prompts or fixtures to a model service. If a baseline run is unnecessary or unavailable, record the reason.
 
+
+### Step 1 report
+
 Record Step 1 findings using the [inspection report template](references/reporting/inspection-report.md). For an audit or proposal, return the report after Step 1. Proceed to Step 2 when the user requests edits.
 
 ## Step 2. Improve and verify

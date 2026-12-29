@@ -215,3 +215,22 @@ test("a target file named SKILL.md is not mistaken for the staged Skill", () => 
   const trace = summarizeTrace(parsed.events, testsDir);
   assert.equal(trace.skillRead, false);
 });
+
+test("directory identity changes when a reference changes", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { directoryHash } = await import("./harness-lib.mjs");
+  const root = mkdtempSync(join(tmpdir(), "optimizer-hash-"));
+  try {
+    mkdirSync(join(root, "references"));
+    writeFileSync(join(root, "SKILL.md"), "same");
+    const reference = join(root, "references", "guide.md");
+    writeFileSync(reference, "before");
+    const before = directoryHash(root);
+    writeFileSync(reference, "after");
+    assert.notEqual(directoryHash(root), before);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

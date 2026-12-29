@@ -41,6 +41,16 @@ export function listFiles(root) {
   return result;
 }
 
+export function directoryHash(root) {
+  const files = listFiles(root).sort();
+  const hash = createHash("sha256");
+  for (const file of files) {
+    hash.update(JSON.stringify([relative(root, file), sha256File(file)]));
+    hash.update("\n");
+  }
+  return hash.digest("hex");
+}
+
 export function directoryBytes(root) {
   return listFiles(root).reduce((sum, file) => sum + statSync(file).size, 0);
 }

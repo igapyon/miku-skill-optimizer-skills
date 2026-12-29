@@ -20,6 +20,7 @@ import {
   assessEvaluatorResult,
   assertNoOracleLeak,
   directoryBytes,
+  directoryHash,
   parseCodexEvents,
   readJsonl,
   sha256File,
@@ -398,10 +399,9 @@ function main() {
   if (!args.model) throw new Error("--model or CODEX_TEST_MODEL is required for reproducible runs");
 
   ensureNewRunDir(args.outDir);
-  const sourceSkillFile = join(skillDir, "SKILL.md");
   const installedFile = installedSkillPath();
-  const sourceHash = sha256File(sourceSkillFile);
-  const installedHash = existsSync(installedFile) ? sha256File(installedFile) : null;
+  const sourceHash = directoryHash(skillDir);
+  const installedHash = existsSync(installedFile) ? directoryHash(dirname(installedFile)) : null;
   if (!args.sourceOnly && sourceHash !== installedHash) {
     throw new Error(
       `Source/installed drift: source=${sourceHash}, installed=${installedHash ?? "missing"}`,
@@ -421,8 +421,8 @@ function main() {
 function runCases(args, cases, sutHome, evalHome, sourceHash, installedFile, installedHash) {
   const tempPaths = [];
   const stagedSkillDir = join(sutHome, "skills", skillName);
-  const stagedHash = sha256File(join(stagedSkillDir, "SKILL.md"));
-  if (stagedHash !== sourceHash) throw new Error("Staged Skill hash does not match source");
+  const stagedHash = directoryHash(stagedSkillDir);
+  if (stagedHash !== sourceHash) throw new Error("Staged skill directory hash does not match source");
 
   const metadata = {
     runId: basename(args.outDir),

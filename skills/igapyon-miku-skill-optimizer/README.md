@@ -28,7 +28,7 @@ Start with [SKILL.md](SKILL.md) for the routing table. See [model policy](refere
 
 ### Developer scripts
 
-Live tests copy Codex auth.json into separate temporary homes for the skill and evaluator. Both homes are removed during normal cleanup, including when setup throws. The --keep-temp option retains only case workspaces. Forced termination can interrupt cleanup. Treat retained test traces and fixtures as sensitive.
+Live test subprocesses inherit the parent environment, including any available credentials or provider settings. Inspect the environment before running. Live tests copy Codex auth.json into separate temporary homes for the skill and evaluator. Both homes are removed during normal cleanup, including when setup throws. The --keep-temp option retains only case workspaces. Forced termination can interrupt cleanup. Treat retained test traces and fixtures as sensitive.
 
 The following Node.js modules under `tests/` support maintenance. Run from the repository root. See the [test guide](tests/INDEX.md) for arguments and examples.
 
