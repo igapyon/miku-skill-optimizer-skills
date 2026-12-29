@@ -29,7 +29,7 @@ Choose a change tied to an observed cost or failure. Change one cause at a time 
 - Use a short prompt addition for a known misunderstanding when it is enough. For deterministic repeated work, consider a small tool using the target's existing runtime. Reuse existing validation. Do not treat a new tool call as a saving until the trace supports it.
 - For a wrong write or external action, validate the target and the operation before mutation. Prefer controls independent of the model's interpretation where available. On failure, preserve state, report the evidence, and let the next attempt start from a fresh read. Do not blindly retry an uncertain write.
 
-For a substantial change or more than one candidate, use [trial design](references/trials.md) to select the measurement and recovery cases. For a narrow change, the steps here are sufficient.
+For a substantial change or more than one candidate, use [trial design](references/evaluation/trials.md) to select the measurement and recovery cases. For a narrow change, the steps here are sufficient.
 
 ## 4. Compare and decide
 

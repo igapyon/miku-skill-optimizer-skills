@@ -8,5 +8,5 @@ test("bundle contains the renamed skill and its required trial reference", () =>
   execFileSync(process.execPath, ["scripts/build-skill-bundle.mjs"]);
   const root = "bundle/miku-skill-optimizer-skills/skills/igapyon-miku-skill-optimizer";
   assert.match(readFileSync(join(root, "SKILL.md"), "utf8"), /^name: igapyon-miku-skill-optimizer$/m);
-  assert.ok(existsSync(join(root, "references/trials.md")));
+  assert.ok(existsSync(join(root, "references/evaluation/trials.md")));
 });
