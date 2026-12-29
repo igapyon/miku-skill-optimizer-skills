@@ -1,3 +1,4 @@
+// Run with node --test to check local trace and failure detection. Reports failed assertions through the test runner. No network or child processes.
 import assert from "node:assert/strict";
 import test from "node:test";
 import {

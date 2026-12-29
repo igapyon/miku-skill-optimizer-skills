@@ -1,6 +1,6 @@
 ---
-title: Compaction Artifact Evaluator
-description: Evaluates a raw compaction result after the SUT run; expectations are never sent to the SUT.
+title: Optimization Artifact Evaluator
+description: Evaluates a raw optimization result after the SUT run; expectations are never sent to the SUT.
 topics:
   - tests
   - independent-evaluation
@@ -13,7 +13,7 @@ audience:
 updated: 2026-07-17
 ---
 
-# Compaction Artifact Evaluator
+# Optimization Artifact Evaluator
 
 Evaluate only the supplied source artifact, result artifact, SUT response, and
 semantic checks. Do not apply or load `igapyon-miku-skill-optimizer`. Do not edit

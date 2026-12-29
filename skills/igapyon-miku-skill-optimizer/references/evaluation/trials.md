@@ -1,8 +1,8 @@
-# Designing a compaction trial
+# Designing an optimization trial
 
 Choose cases based on the operations people actually repeat. Include at least one situation where losing a rule would cause a wrong result. Examples include a mention that must not activate the skill, a request that must not write files, or stale state that must not replace a newer record.
 
-As of December 2026, tune with GPT-6.2 Sol Low or an equivalent. Run both baseline and candidate behavioral checks in separate GPT-6 Luna Medium or equivalent sessions. Use the same verifier model and reasoning effort on both sides, and report the actual settings and any override.
+Use the [model policy](../model-policy/README.md) for independent baseline and candidate sessions. Record actual model identifiers, reasoning effort and any deviations.
 
 1. Keep baseline and candidate source identities with the results. Start runs from equivalent inputs, repository state, settings, model and reasoning level. Reset mutable fixtures between runs. Pass the task to the trial agent without the expected result.
 2. Verify outputs independently. Inspect tool calls, document reads, generated artifacts and actual source changes. Check exact contractual content structurally when possible. Use an independent semantic evaluator for decisions that cannot be reduced to assertions. A successful return or a short final message cannot establish correctness on its own.

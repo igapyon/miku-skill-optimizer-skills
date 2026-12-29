@@ -25,7 +25,7 @@ runtime unless validating trigger behavior, routing, or output contracts.
 - [activation-prompts.jsonl](activation-prompts.jsonl): representative prompts
   for activation, non-activation, and mention-only behavior.
 - [behavior-prompts.jsonl](behavior-prompts.jsonl): representative prompts for
-  compaction behavior, safety, and output-contract checks.
+  optimization behavior, safety, and output-contract checks.
 - [reference-routing-prompts.jsonl](reference-routing-prompts.jsonl):
   representative prompts for choosing the correct reference, distilled,
   checklist, template, example, or test material.
@@ -53,7 +53,7 @@ runtime unless validating trigger behavior, routing, or output contracts.
 
 ## Prompt-Test-Driven Refactoring
 
-Use these tests before risky compaction, not only after it.
+Use these tests before risky optimization, not only after it.
 
 1. Add or update the smallest representative cases that protect the behavior
    being refactored.
@@ -72,7 +72,7 @@ Dry run without invoking Codex:
 node skills/igapyon-miku-skill-optimizer/tests/run-codex-prompt-tests.mjs --dry-run
 ```
 
-Run one case:
+For live runs, set CODEX_TEST_MODEL to the configured reference model identifier and use medium reasoning effort. Run one case:
 
 ```bash
 node skills/igapyon-miku-skill-optimizer/tests/run-codex-prompt-tests.mjs --case activate-001
@@ -96,8 +96,8 @@ During source development, explicitly allow drift:
 node skills/igapyon-miku-skill-optimizer/tests/run-codex-prompt-tests.mjs --source-only --case activate-001
 ```
 
-Each invocation creates a unique run directory under the repository-local,
-Git-ignored `workplace/skill-compactor-tests/`. It saves
+Each live invocation creates a unique run directory under the repository-local,
+Git-ignored `workplace/skill-optimizer-tests/`. It saves
 metadata, raw JSON events, stderr, tool trace, fixture before/after, diff,
 deterministic assertions, and the evaluator result. Missing output, malformed
 events, wrong activation/routing, forbidden reads or writes, lost critical
