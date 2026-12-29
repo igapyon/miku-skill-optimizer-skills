@@ -1,6 +1,8 @@
 # miku-skill-optimizer-skills
 
-Agent Skills の頻繁な操作を観測し、圧縮案の挙動とコストを比較する Skill-only 製品です。入力は対象の Agent Skill と代表的な操作、出力は承認範囲内の改善と比較結果です。
+Agent Skill の意味理解、情報取得、処理実行を最適化します。利用者が挙動や副作用を理解できるか、必要な権限に収まっているかも検査します。対象スキルと改善したい操作を指定すると、調査結果、許可範囲内の変更、検証結果を報告します。
+
+通常はローカルの資料を読み、編集依頼に応じて対象ファイルを更新します。モデルを使う比較試験では Codex 経由で入力や試験データを設定先に送信する場合があります。[利用例と操作範囲](skills/igapyon-miku-skill-optimizer/README.md)を参照してください。
 
 ## 利用
 
@@ -11,10 +13,9 @@ mkdir -p ~/.codex/skills/igapyon-miku-skill-optimizer
 rsync -a --delete skills/igapyon-miku-skill-optimizer/ ~/.codex/skills/igapyon-miku-skill-optimizer/
 ```
 
-既存の `igapyon-skill-compactor` とは別名です。旧スキルの削除や一括配布の移行は行いません。独立プロジェクトの初期版は旧スキルの刷新済みソースを基にしています。
 
 ## 開発と配布
 
-Node.js 22 以上が必要です。`npm test` でテストし、`npm run build:bundle:zip` で `bundle/igapyon-miku-skill-optimizer-skills-0.2.0.zip` を生成します。版数の正本は `package.json`、Git tag は `v<version>` です。GitHub Release 公開時の ZIP 生成を workflow で準備しています。リリースや tag の公開は人が行います。
+Node.js 22 以上が必要です。`npm test` でテストし、`npm run build:bundle:zip` で `bundle/igapyon-miku-skill-optimizer-skills-0.2.1.zip` を生成します。版数の正本は `package.json`、Git tag は `v<version>` です。GitHub Release 公開時の ZIP 生成を workflow で準備しています。リリースや tag の公開は人が行います。
 
 `workplace/` はローカル作業用で `.gitkeep` 以外を管理しません。`bundle/`、`node_modules/`、ローカルの `.codex/skills/` と `.vscode/mcp.json` は Git 管理外です。共通設計は [miku-soft Reference](docs/miku-soft-reference.md) を参照してください。

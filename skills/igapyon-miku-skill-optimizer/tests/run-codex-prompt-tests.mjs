@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// From the repo root, use --dry-run to list cases or --model with approved fixtures for live evaluation. Live runs copy auth.json into temporary homes removed in finally, launch Git and Codex, may send fixture data to the provider, and retain local traces. Exit nonzero on failure.
 import { spawnSync } from "node:child_process";
 import {
   copyFileSync,
@@ -38,7 +39,7 @@ function usage() {
 Options:
   --file <path>       JSONL test file; repeatable. Defaults to all prompt files.
   --case <id>         Run only one case id.
-  --out-dir <path>    New run directory. Default: workplace/skill-compactor-tests/<run-id>.
+  --out-dir <path>    New run directory. Default: workplace/skill-optimizer-tests/<run-id>.
   --codex-bin <cmd>   Codex executable. Default: codex.
   --model <model>     Required for non-dry runs unless CODEX_TEST_MODEL is set.
   --reasoning <mode>  Reasoning effort. Default: medium.
@@ -48,7 +49,7 @@ Options:
   --no-evaluator      Skip semantic evaluator; deterministic assertions still run.
   --dry-run           Print planned cases without invoking Codex.
   --persist-session   Do not pass --ephemeral.
-  --keep-temp         Keep disposable Codex homes and workspaces for debugging.
+  --keep-temp         Keep disposable case workspaces for debugging.
   --help              Show this help.
 `);
 }
@@ -106,7 +107,7 @@ function parseArgs(argv) {
       join(testsDir, "reference-routing-prompts.jsonl"),
     ];
   }
-  args.outDir ??= join(repoDir, "workplace", "skill-compactor-tests", runId());
+  args.outDir ??= join(repoDir, "workplace", "skill-optimizer-tests", runId());
   if (!Number.isInteger(args.timeoutMs) || args.timeoutMs < 1000) {
     throw new Error("--timeout-ms must be an integer >= 1000");
   }
@@ -145,8 +146,9 @@ function realCodexHome() {
   return resolve(process.env.CODEX_HOME ?? join(homedir(), ".codex"));
 }
 
-function prepareCodexHome({ includeSkill }) {
+function prepareCodexHome({ includeSkill, homes }) {
   const root = mkdtempSync(join(tmpdir(), `igapyon-miku-skill-optimizer-${includeSkill ? "sut" : "eval"}-`));
+  homes.push(root);
   const realHome = realCodexHome();
   const auth = join(realHome, "auth.json");
   if (!existsSync(auth)) throw new Error(`Codex auth not found: ${auth}`);
@@ -406,9 +408,18 @@ function main() {
     );
   }
 
-  const sutHome = prepareCodexHome({ includeSkill: true });
-  const evalHome = prepareCodexHome({ includeSkill: false });
-  const tempPaths = [sutHome, evalHome];
+  const homes = [];
+  try {
+    const sutHome = prepareCodexHome({ includeSkill: true, homes });
+    const evalHome = prepareCodexHome({ includeSkill: false, homes });
+    runCases(args, cases, sutHome, evalHome, sourceHash, installedFile, installedHash);
+  } finally {
+    for (const home of homes) rmSync(home, { recursive: true, force: true });
+  }
+}
+
+function runCases(args, cases, sutHome, evalHome, sourceHash, installedFile, installedHash) {
+  const tempPaths = [];
   const stagedSkillDir = join(sutHome, "skills", skillName);
   const stagedHash = sha256File(join(stagedSkillDir, "SKILL.md"));
   if (stagedHash !== sourceHash) throw new Error("Staged Skill hash does not match source");

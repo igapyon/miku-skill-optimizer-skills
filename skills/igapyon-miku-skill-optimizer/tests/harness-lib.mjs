@@ -1,3 +1,4 @@
+// Import these helpers to read local fixtures, hash files and check event traces. Returns parsed data or assertions. No network or child processes.
 import { createHash } from "node:crypto";
 import {
   existsSync,
