@@ -16,6 +16,6 @@ rsync -a --delete skills/igapyon-miku-skill-optimizer/ ~/.codex/skills/igapyon-m
 
 ## 開発と配布
 
-Node.js 22 以上が必要です。`npm test` でテストし、`npm run build:bundle:zip` で `bundle/igapyon-miku-skill-optimizer-skills-0.2.1.zip` を生成します。版数の正本は `package.json`、Git tag は `v<version>` です。GitHub Release 公開時の ZIP 生成を workflow で準備しています。リリースや tag の公開は人が行います。
+Node.js 22 以上が必要です。`npm test` でテストし、`npm run build:bundle:zip` で `bundle/igapyon-miku-skill-optimizer-skills-0.2.2.zip` を生成します。版数の正本は `package.json`、Git tag は `v<version>` です。GitHub Release 公開時の ZIP 生成を workflow で準備しています。リリースや tag の公開は人が行います。
 
 `workplace/` はローカル作業用で `.gitkeep` 以外を管理しません。`bundle/`、`node_modules/`、ローカルの `.codex/skills/` と `.vscode/mcp.json` は Git 管理外です。共通設計は [miku-soft Reference](docs/miku-soft-reference.md) を参照してください。
