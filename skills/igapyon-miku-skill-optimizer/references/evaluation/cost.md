@@ -2,6 +2,8 @@
 
 Reduce the cost of recurring Agent Skill operations while preserving expected behavior and quality.
 
+Allow the reading and tokens needed for a thorough inspection. Evaluate whether the inspection provides sufficient coverage and useful evidence alongside its cost.
+
 Compare representative operations before and after a change. Include verification and recovery in the comparison when they are part of completing the operation.
 
 - Context consumption

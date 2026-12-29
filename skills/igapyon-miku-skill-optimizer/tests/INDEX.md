@@ -84,6 +84,8 @@ Repeat the selected case in independent ephemeral sessions:
 node skills/igapyon-miku-skill-optimizer/tests/run-codex-prompt-tests.mjs --case activate-001 --repeat 3
 ```
 
+Live subprocesses inherit the parent environment. Inspect credential and provider settings before running. Source and installed skill files, including references and tests, must match unless --source-only is selected.
+
 Run all cases after source and installed hashes agree:
 
 ```bash
